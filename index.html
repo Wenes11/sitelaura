@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pra você 💐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating emojis background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Particles -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="audio/Deixa.mp4" type="audio/mp4">
+    </audio>
+
+    <!-- SCREEN 0: Abertura -->
+    <section class="screen active" id="screen0">
+        <div class="screen-content">
+            <div class="envelope" id="envelope">
+                <div class="envelope-top"></div>
+                <div class="envelope-body">
+                    <div class="letter">
+                        <p class="letter-text">Abre aqui 👀</p>
+                    </div>
+                </div>
+            </div>
+            <h1 class="welcome-title fade-up">Ei, Laura 👋</h1>
+            <p class="welcome-subtitle fade-up delay-1">Preparei uma coisinha pra você...</p>
+            <button class="btn-magic fade-up delay-2" id="btnStart">
+                <span class="btn-text">Abrir</span>
+                <span class="btn-icon">💌</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 1: Foto dela -->
+    <section class="screen" id="screen1">
+        <div class="screen-content">
+            <div class="photo-frame glow-pink">
+                <img src="assests/WhatsApp Image 2026-04-20 at 22.15.29.jpeg" alt="Laura" class="photo">
+                <div class="photo-sparkles"></div>
+            </div>
+            <div class="text-block">
+                <h2 class="romantic-title typewriter" id="typewriter1"></h2>
+                <p class="romantic-sub fade-up delay-2">Esse sorriso é demais 😊</p>
+            </div>
+            <button class="btn-next fade-up delay-3" id="btnNext1">
+                <span>Continuar</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: A Música -->
+    <section class="screen" id="screen2">
+        <div class="screen-content">
+            <div class="music-visualizer">
+                <div class="vinyl-record" id="vinylRecord">
+                    <div class="vinyl-center">♪</div>
+                </div>
+            </div>
+            <div class="lyrics-container">
+                <p class="lyric-line fade-up">♪ "Deixa eu cuidar de você..." ♪</p>
+                <p class="lyric-line fade-up delay-1">Sabe essa música?</p>
+                <p class="lyric-line fade-up delay-2">Ela me lembrou de alguém... 👀</p>
+            </div>
+            <button class="btn-next fade-up delay-3" id="btnNext2">
+                <span>Quem será? 🤔</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: Foto dele com flores -->
+    <section class="screen" id="screen3">
+        <div class="screen-content">
+            <div class="photo-frame glow-gold">
+                <img src="assests/WhatsApp Image 2026-04-20 at 22.17.10.jpeg" alt="João com flores" class="photo">
+                <div class="photo-sparkles"></div>
+            </div>
+            <div class="text-block">
+                <h2 class="romantic-title">Olha isso... 💐</h2>
+                <p class="romantic-sub fade-up delay-1">Sim, sou eu segurando flores</p>
+                <p class="romantic-sub fade-up delay-2">E sim, elas são pra você 😏</p>
+            </div>
+            <button class="btn-next fade-up delay-3" id="btnNext3">
+                <span>Mas peraí...</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: A pergunta final -->
+    <section class="screen" id="screen4">
+        <div class="screen-content">
+            <div class="final-question">
+                <div class="photos-together">
+                    <div class="mini-frame">
+                        <img src="assests/WhatsApp Image 2026-04-20 at 22.17.10.jpeg" alt="João" class="photo">
+                    </div>
+                    <div class="heart-between">
+                        <span class="pulse-heart">🌸</span>
+                    </div>
+                    <div class="mini-frame">
+                        <img src="assests/WhatsApp Image 2026-04-20 at 22.15.29.jpeg" alt="Laura" class="photo">
+                    </div>
+                </div>
+                <h1 class="question-title" id="finalQuestion"></h1>
+                <p class="question-sub fade-up delay-2">Deixa eu cuidar de você? 🌹</p>
+                <div class="answer-buttons fade-up delay-3">
+                    <button class="btn-yes" id="btnYes">
+                        <span class="btn-yes-text">Sim! 😊</span>
+                    </button>
+                    <button class="btn-no" id="btnNo">
+                        <span>Não...</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: Resposta sim -->
+    <section class="screen" id="screen5">
+        <div class="screen-content">
+            <div class="celebration">
+                <div class="confetti-container" id="confettiContainer"></div>
+                <h1 class="celebration-title">Sabia! 😎🔥</h1>
+                <p class="celebration-sub fade-up delay-1">Agora me manda uma mensagem pra gente conversar 😉</p>
+                <a href="https://wa.me/5564992486472?text=Oi%2C%20eu%20vim%20pelo%20site%20%F0%9F%98%8A%F0%9F%8C%B9" 
+                   class="btn-whatsapp fade-up delay-2" id="btnWhatsapp" target="_blank">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    <span>Chamar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
